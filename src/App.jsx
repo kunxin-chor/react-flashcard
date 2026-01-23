@@ -1,20 +1,17 @@
 import React, { useState } from "react";
+// NEW: Imported flashcard co
+import Flashcard from "./components/Flashcard";
 function App() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
 
   return (
     <div className="container">
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
         <div className="container-fluid">
           <a className="navbar-brand" href="#">Flashcard App</a>
-          <button className="navbar-toggler" type="button" onClick={toggleMenu} aria-expanded={isMenuOpen} aria-label="Toggle navigation">
+          <button className="navbar-toggler" type="button" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
+          <div className="collapse navbar-collapse show" id="navbarNav">
             <ul className="navbar-nav ms-auto">
               <li className="nav-item">
                 <a className="nav-link" href="#">Manage</a>
@@ -36,6 +33,12 @@ function App() {
         </div>
 
         <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+          <div className="col">
+            {/* NEW: Added flashcard component */}
+            <Flashcard />
+          </div>
+
           <div className="col">
             <div className="card h-100">
               <div className="card-body">
