@@ -1,17 +1,27 @@
 import React, { useState } from "react";
-// NEW: Imported flashcard co
+
 import Flashcard from "./components/Flashcard";
 function App() {
+
+  const [showMenu, setShowMenu] = useState(false);
+
+  const toggleMenu = () => {
+    console.log("Toggle menu");
+    setShowMenu(!showMenu);
+  };
 
   return (
     <div className="container">
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
         <div className="container-fluid">
           <a className="navbar-brand" href="#">Flashcard App</a>
-          <button className="navbar-toggler" type="button" aria-label="Toggle navigation">
+          <button className="navbar-toggler"
+                  type="button"
+                  aria-label="Toggle navigation"
+                  onClick={toggleMenu}>
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div className="collapse navbar-collapse show" id="navbarNav">
+          <div className={`collapse navbar-collapse ${showMenu ? "show" : ""}`} id="navbarNav">
             <ul className="navbar-nav ms-auto">
               <li className="nav-item">
                 <a className="nav-link" href="#">Manage</a>
@@ -36,121 +46,31 @@ function App() {
 
           <div className="col">
             {/* NEW: Added flashcard component */}
-            <Flashcard />
+            <Flashcard front="What is the capital of France?" back="Paris" />
           </div>
 
           <div className="col">
-            <div className="card h-100">
-              <div className="card-body">
-                <div className="flashcard-front">
-                  <h6 className="text-muted mb-2">Front</h6>
-                  <p className="card-text">What is the capital of France?</p>
-                </div>
-                <div className="flashcard-back">
-                  <h6 className="text-muted mb-2">Back</h6>
-                  <p className="card-text">Paris</p>
-                </div>
-              </div>
-              <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
-                <button className="btn btn-sm btn-danger">Delete</button>
-              </div>
-            </div>
+            <Flashcard front="What is 2 + 2?" back="4" />
           </div>
 
           <div className="col">
-            <div className="card h-100">
-              <div className="card-body">
-                <div className="flashcard-front">
-                  <h6 className="text-muted mb-2">Front</h6>
-                  <p className="card-text">What is 2 + 2?</p>
-                </div>
-                <div className="flashcard-back">
-                  <h6 className="text-muted mb-2">Back</h6>
-                  <p className="card-text">4</p>
-                </div>
-              </div>
-              <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
-                <button className="btn btn-sm btn-danger">Delete</button>
-              </div>
-            </div>
+            <Flashcard front='Who wrote "Romeo and Juliet"?' back="William Shakespeare" />
           </div>
 
           <div className="col">
-            <div className="card h-100">
-              <div className="card-body">
-                <div className="flashcard-front">
-                  <h6 className="text-muted mb-2">Front</h6>
-                  <p className="card-text">Who wrote "Romeo and Juliet"?</p>
-                </div>
-                <div className="flashcard-back">
-                  <h6 className="text-muted mb-2">Back</h6>
-                  <p className="card-text">William Shakespeare</p>
-                </div>
-              </div>
-              <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
-                <button className="btn btn-sm btn-danger">Delete</button>
-              </div>
-            </div>
+            <Flashcard front="What is the largest planet in our solar system?" back="Jupiter" />
           </div>
 
           <div className="col">
-            <div className="card h-100">
-              <div className="card-body">
-                <div className="flashcard-front">
-                  <h6 className="text-muted mb-2">Front</h6>
-                  <p className="card-text">What is the largest planet in our solar system?</p>
-                </div>
-                <div className="flashcard-back">
-                  <h6 className="text-muted mb-2">Back</h6>
-                  <p className="card-text">Jupiter</p>
-                </div>
-              </div>
-              <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
-                <button className="btn btn-sm btn-danger">Delete</button>
-              </div>
-            </div>
+            <Flashcard front="What does HTML stand for?" back="HyperText Markup Language" />
           </div>
 
           <div className="col">
-            <div className="card h-100">
-              <div className="card-body">
-                <div className="flashcard-front">
-                  <h6 className="text-muted mb-2">Front</h6>
-                  <p className="card-text">What does HTML stand for?</p>
-                </div>
-                <div className="flashcard-back">
-                  <h6 className="text-muted mb-2">Back</h6>
-                  <p className="card-text">HyperText Markup Language</p>
-                </div>
-              </div>
-              <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
-                <button className="btn btn-sm btn-danger">Delete</button>
-              </div>
-            </div>
+            <Flashcard front="What year did World War II end?" back="1945" />
           </div>
 
           <div className="col">
-            <div className="card h-100">
-              <div className="card-body">
-                <div className="flashcard-front">
-                  <h6 className="text-muted mb-2">Front</h6>
-                  <p className="card-text">What year did World War II end?</p>
-                </div>
-                <div className="flashcard-back">
-                  <h6 className="text-muted mb-2">Back</h6>
-                  <p className="card-text">1945</p>
-                </div>
-              </div>
-              <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
-                <button className="btn btn-sm btn-danger">Delete</button>
-              </div>
-            </div>
+            <Flashcard front="What is 2 + 2?" back="4" />
           </div>
         </div>
       </div>
