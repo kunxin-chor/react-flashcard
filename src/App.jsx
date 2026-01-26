@@ -10,6 +10,16 @@ function App() {
     setShowMenu(!showMenu);
   };
 
+  const flashcards = [
+    { id: 1, front: "What is the capital of France?", back: "Paris" },
+    { id: 2, front: "What is 2 + 2?", back: "4" },
+    { id: 3, front: 'Who wrote "Romeo and Juliet"?', back: "William Shakespeare" },
+    { id: 4, front: "What is the largest planet in our solar system?", back: "Jupiter" },
+    { id: 5, front: "What does HTML stand for?", back: "HyperText Markup Language" },
+    { id: 6, front: "What year did World War II end?", back: "1945" },
+    { id: 7, front: "What is 2 + 2?", back: "4" }
+  ];
+
   return (
     <div className="container">
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
@@ -43,35 +53,11 @@ function App() {
         </div>
 
         <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-
-          <div className="col">
-            {/* NEW: Added flashcard component */}
-            <Flashcard front="What is the capital of France?" back="Paris" />
-          </div>
-
-          <div className="col">
-            <Flashcard front="What is 2 + 2?" back="4" />
-          </div>
-
-          <div className="col">
-            <Flashcard front='Who wrote "Romeo and Juliet"?' back="William Shakespeare" />
-          </div>
-
-          <div className="col">
-            <Flashcard front="What is the largest planet in our solar system?" back="Jupiter" />
-          </div>
-
-          <div className="col">
-            <Flashcard front="What does HTML stand for?" back="HyperText Markup Language" />
-          </div>
-
-          <div className="col">
-            <Flashcard front="What year did World War II end?" back="1945" />
-          </div>
-
-          <div className="col">
-            <Flashcard front="What is 2 + 2?" back="4" />
-          </div>
+          {flashcards.map((flashcard) => (
+            <div className="col" key={flashcard.id}>
+              <Flashcard front={flashcard.front} back={flashcard.back} />
+            </div>
+          ))}
         </div>
       </div>
     </div>
