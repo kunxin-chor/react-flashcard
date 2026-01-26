@@ -1,16 +1,13 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState } from "react";
+import { Link, Router, Route } from 'wouter'
 
-import Flashcard from "./components/Flashcard";
+import ListCards from "./pages/ListCards";
+import AddCard from "./pages/AddCard";
+import EditCard from "./pages/EditCard";
+
 function App() {
 
   const [showMenu, setShowMenu] = useState(false);
-  const [flashcards, setFlashcards] = useState([]);
-
-  useEffect(async ()=>{
-    const response = await axios.get("flashcards.json");
-    setFlashcards(response.data);
-  }, [])
 
   const toggleMenu = () => {
     setShowMenu(!showMenu);
@@ -30,31 +27,21 @@ function App() {
           <div className={`collapse navbar-collapse ${showMenu ? "show" : ""}`} id="navbarNav">
             <ul className="navbar-nav ms-auto">
               <li className="nav-item">
-                <a className="nav-link" href="#">Manage</a>
+                <Link className="nav-link" href="/">Manage</Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">Review</a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#">Login</a>
-              </li>
+                <Link className="nav-link" href="/add">Add</Link>
+              </li>           
             </ul>
           </div>
         </div>
       </nav>
       <div className="container mt-4">
-        <div className="d-flex justify-content-between align-items-center mb-4">
-          <h2>Manage Flashcards</h2>
-          <button className="btn btn-success">Add New</button>
-        </div>
-
-        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-          {flashcards.map((flashcard) => (
-            <div className="col" key={flashcard.id}>
-              <Flashcard front={flashcard.front} back={flashcard.back} />
-            </div>
-          ))}
-        </div>
+        <Router>
+           <Route path="/" component={ListCards} />
+           <Route path="/add" component={AddCard} />
+           <Route path="/edit/:id" component={EditCard} />
+        </Router>
       </div>
     </div>
 
