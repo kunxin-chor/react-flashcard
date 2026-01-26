@@ -1,18 +1,11 @@
-import { React, useState, useEffect } from "react";
+import React from "react";
+import { useAtom } from "jotai";
+import flashcardAtom from "../atoms/FlashcardAtom";
 import Flashcard from "../components/Flashcard";
-import axios from "axios";
 
 export default function ListCards() {
 
-    const [flashcards, setFlashcards] = useState([]);
-
-    useEffect(() => {
-        const fetchData = async () => {
-            const response = await axios.get("./flashcards.json");
-            setFlashcards(response.data);
-        }
-        fetchData();
-    }, [])
+    const [flashcards] = useAtom(flashcardAtom);
     return (
         <>
             <div className="d-flex justify-content-between align-items-center mb-4">
