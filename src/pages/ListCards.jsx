@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "wouter";
 import { useAtom } from "jotai";
 import flashcardAtom from "../atoms/FlashcardAtom";
 import Flashcard from "../components/Flashcard";
@@ -10,7 +11,7 @@ export default function ListCards() {
         <>
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h2>Manage Flashcards</h2>
-                <button className="btn btn-success">Add New</button>
+                <Link className="btn btn-success" href="/add">Add New</Link>
             </div>
 
             <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">

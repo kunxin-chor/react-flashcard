@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Link, Router, Route } from 'wouter'
-import { useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import flashcardAtom from "./atoms/FlashcardAtom";
-
+import axios from "axios";
 import ListCards from "./pages/ListCards";
 import AddCard from "./pages/AddCard";
 import EditCard from "./pages/EditCard";
 
 function App() {
 
-  const setFlashcards = useSetAtom(flashcardAtom);
+  const [flashcards, setFlashcards] = useAtom(flashcardAtom);
 
   const [showMenu, setShowMenu] = useState(false);
 
@@ -17,19 +17,15 @@ function App() {
     setShowMenu(!showMenu);
   };
 
-  useEffect(() => {
-    const loadFlashcards = async () => {
-      try {
-        const response = await fetch("/flashcards.json");
-        const data = await response.json();
-        setFlashcards(data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
+   useEffect(()=>{
+    const fetchData = async() => {
+        const response = await axios.get("flashcards.json");
+        setFlashcards(response.data);
+    }
+    fetchData();
+  }, []);
 
-    loadFlashcards();
-  }, [setFlashcards]);
+  
 
   return (
     <div className="container">
