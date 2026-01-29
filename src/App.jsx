@@ -6,6 +6,7 @@ import axios from "axios";
 import ListCards from "./pages/ListCards";
 import AddCard from "./pages/AddCard";
 import EditCard from "./pages/EditCard";
+import ConfirmDeleteCard from "./pages/ConfirmDeleteCard";
 
 function App() {
 
@@ -55,6 +56,7 @@ function App() {
            <Route path="/" component={ListCards} />
            <Route path="/add" component={AddCard} />
            <Route path="/edit/:id" component={EditCard} />
+           <Route path="/confirm-delete/:id" component={ConfirmDeleteCard} />
         </Router>
       </div>
     </div>
