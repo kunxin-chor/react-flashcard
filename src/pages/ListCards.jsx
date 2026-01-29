@@ -17,7 +17,7 @@ export default function ListCards() {
             <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 {flashcards.map((flashcard) => (
                     <div className="col" key={flashcard.id}>
-                        <Flashcard front={flashcard.front} back={flashcard.back} />
+                        <Flashcard front={flashcard.front} back={flashcard.back} id={flashcard.id} />
                     </div>
                 ))}
             </div>

@@ -1,6 +1,8 @@
 import React from "react";
+import { useLocation } from "wouter";
 
 function Flashcard(props) {
+    const [ _, navigate ] = useLocation();
     return (
         <div className="card h-100">
             <div className="card-body">
@@ -14,7 +16,7 @@ function Flashcard(props) {
                 </div>
             </div>
             <div className="card-footer bg-transparent">
-                <button className="btn btn-sm btn-primary me-2">Update</button>
+                <button className="btn btn-sm btn-primary me-2" onClick={() => navigate(`/edit/${props.id}`)}>Update</button>
                 <button className="btn btn-sm btn-danger">Delete</button>
             </div>
         </div>
