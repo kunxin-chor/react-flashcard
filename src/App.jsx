@@ -1,16 +1,22 @@
 import React, { useState, useEffect } from "react";
-import { Link, Router, Route } from 'wouter'
-import { useAtom } from "jotai";
+import { Link, Router, Route, useLocation } from 'wouter'
+
+import { useSetAtom } from "jotai";
 import flashcardAtom from "./atoms/FlashcardAtom";
-import axios from "axios";
 import ListCards from "./pages/ListCards";
 import AddCard from "./pages/AddCard";
 import EditCard from "./pages/EditCard";
 import ConfirmDeleteCard from "./pages/ConfirmDeleteCard";
+import LoginPage from "./pages/LoginPage";
+import LogoutPage from "./pages/LogoutPage";
+import { getFlashcards } from "./api/flashcardApi";
+import { useAuth } from "./atoms/AuthAtom";
 
 function App() {
 
-  const [flashcards, setFlashcards] = useAtom(flashcardAtom);
+  const setFlashcards = useSetAtom(flashcardAtom);
+  const { token } = useAuth();
+  const [location, navigate] = useLocation();
 
   const [showMenu, setShowMenu] = useState(false);
 
@@ -18,15 +24,32 @@ function App() {
     setShowMenu(!showMenu);
   };
 
-   useEffect(()=>{
-    const fetchData = async() => {
-        const response = await axios.get("flashcards.json");
-        setFlashcards(response.data);
+  useEffect(() => {
+    if (!token) {
+      return;
     }
-    fetchData();
-  }, []);
 
-  
+    const fetchData = async () => {
+      const flashcards = await getFlashcards(token);
+      setFlashcards(flashcards);
+    };
+
+    fetchData();
+  }, [token, setFlashcards]);
+
+  useEffect(() => {
+    const isLoginRoute = location.startsWith("/login");
+
+    if (!token && !isLoginRoute) {
+      navigate(`/login?next=${encodeURIComponent(location)}`);
+      return;
+    }
+
+    if (token && isLoginRoute) {
+      const next = new URLSearchParams(window.location.search).get("next") || "/";
+      navigate(next);
+    }
+  }, [token, location, navigate]);
 
   return (
     <div className="container">
@@ -34,9 +57,9 @@ function App() {
         <div className="container-fluid">
           <a className="navbar-brand" href="#">Flashcard App</a>
           <button className="navbar-toggler"
-                  type="button"
-                  aria-label="Toggle navigation"
-                  onClick={toggleMenu}>
+            type="button"
+            aria-label="Toggle navigation"
+            onClick={toggleMenu}>
             <span className="navbar-toggler-icon"></span>
           </button>
           <div className={`collapse navbar-collapse ${showMenu ? "show" : ""}`} id="navbarNav">
@@ -46,21 +69,26 @@ function App() {
               </li>
               <li className="nav-item">
                 <Link className="nav-link" href="/add">Add</Link>
-              </li>           
+              </li>
             </ul>
           </div>
         </div>
       </nav>
       <div className="container mt-4">
         <Router>
-           <Route path="/" component={ListCards} />
-           <Route path="/add" component={AddCard} />
-           <Route path="/edit/:id" component={EditCard} />
-           <Route path="/confirm-delete/:id" component={ConfirmDeleteCard} />
+          <Route path="/login" component={LoginPage} />
+          <Route path="/logout" component={LogoutPage} />
+          {token ? (
+            <>
+              <Route path="/" component={ListCards} />
+              <Route path="/add" component={AddCard} />
+              <Route path="/edit/:id" component={EditCard} />
+              <Route path="/confirm-delete/:id" component={ConfirmDeleteCard} />
+            </>
+          ) : null}
         </Router>
       </div>
     </div>
-
   );
 }
 export default App;

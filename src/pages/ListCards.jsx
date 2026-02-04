@@ -7,6 +7,7 @@ import Flashcard from "../components/Flashcard";
 export default function ListCards() {
 
     const [flashcards] = useAtom(flashcardAtom);
+
     return (
         <>
             <div className="d-flex justify-content-between align-items-center mb-4">
