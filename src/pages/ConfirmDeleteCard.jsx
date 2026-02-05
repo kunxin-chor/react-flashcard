@@ -3,15 +3,19 @@ import { useLocation } from "wouter"
 import React from "react"
 import { useAtom } from "jotai";
 import flashcardAtom from "../atoms/FlashcardAtom";
+import { deleteFlashcard } from "../api/flashcardApi";
+import { useAuth } from "../atoms/AuthAtom";
 
 function ConfirmDeleteCard() {
     const { id } = useParams();
     const [_, navigate] = useLocation();
     const [flashcards, setFlashcards] = useAtom(flashcardAtom);
-    const cardBeingDeleted = flashcards.find((flashcard) => flashcard.id === parseInt(id));
+    const cardBeingDeleted = flashcards.find((flashcard) => flashcard.id === id);
+    const { token } = useAuth();
 
-    const deleteCard = () => {
-        const index = flashcards.findIndex((flashcard) => flashcard.id === parseInt(id));
+    const deleteCard = async () => {
+        const index = flashcards.findIndex((flashcard) => flashcard.id === id);
+        await deleteFlashcard(id, token);
         setFlashcards(
             flashcards.toSpliced(index, 1)
         )
@@ -28,7 +32,7 @@ function ConfirmDeleteCard() {
             </div>
         </div>
         <button className="btn btn-danger" onClick={deleteCard}>Delete</button>
-        <button className="btn btn-secondary" onClick={() => navigate("/")}>Cancel</button>
+        <button className="btn btn-secondary ms-2" onClick={() => navigate("/")}>Cancel</button>
     </>
 }
 export default ConfirmDeleteCard;

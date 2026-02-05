@@ -2,6 +2,8 @@ import React, {useState} from "react";
 import flashcardAtom  from "../atoms/FlashcardAtom";
 import { useAtom } from "jotai";
 import { useLocation } from "wouter";
+import { addFlashcard } from "../api/flashcardApi";
+import { useAuth } from "../atoms/AuthAtom";
 
 export default function AddCard() {
 
@@ -12,13 +14,18 @@ export default function AddCard() {
     // setup the navigate function
     const [ _, navigate ] = useLocation();
 
-    const addCard = () => {
+    const { token } = useAuth();
+
+    const addCard = async () => {
+    
         const newCard = {
-            id: Math.floor(Math.random() * 10000 + 1),
             front: front.trim(),
             back: back.trim()
         }
-        setFlashcards([...flashcards, newCard]);
+
+        const addedCard = await addFlashcard(newCard, token);
+        
+        setFlashcards([...flashcards, addedCard]);
 
         // redirect to /manage
         navigate("/");

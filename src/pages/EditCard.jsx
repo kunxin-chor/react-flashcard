@@ -1,28 +1,41 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams } from "wouter";
 import { useAtom } from "jotai";
 import flashcardAtom from "../atoms/FlashcardAtom";
 import { useLocation } from "wouter";
+import { useAuth } from "../atoms/AuthAtom";
+import { updateFlashcard } from "../api/flashcardApi";
 
 export default function EditCard() {
     const { id } = useParams();
     const [flashcards, setFlashcards] = useAtom(flashcardAtom);
-    const flashcardBeingEdited = flashcards.find((flashcard) => flashcard.id === parseInt(id));
-    const [front, setFront] = useState(flashcardBeingEdited.front);
-    const [back, setBack] = useState(flashcardBeingEdited.back);
+    const flashcardBeingEdited = flashcards.find((flashcard) => flashcard.id === id);
+    const [front, setFront] = useState("");
+    const [back, setBack] = useState("");
     const [ _, navigate ] = useLocation();
+    const { token } = useAuth();
 
-    const updateCard = () => {
+    useEffect(() => {
+        if (flashcardBeingEdited) {
+            setFront(flashcardBeingEdited.front);
+            setBack(flashcardBeingEdited.back);
+        }   
+    }, [flashcardBeingEdited]);
+
+    const updateCard = async () => {
         const newCard = {
-            id: parseInt(id),
             front: front.trim(),
             back: back.trim()
         }
+
+        const updatedCard = await updateFlashcard(id, newCard, token);
      
-        const index = flashcards.findIndex((flashcard) => flashcard.id === parseInt(id));
-        setFlashcards(flashcards.with(index, newCard));
+        const index = flashcards.findIndex((flashcard) => flashcard.id === id);
+        setFlashcards(flashcards.with(index, updatedCard));
         navigate("/");
     }
+
+    
 
     return (
         <div>

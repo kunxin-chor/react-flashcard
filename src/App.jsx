@@ -7,6 +7,7 @@ import ListCards from "./pages/ListCards";
 import AddCard from "./pages/AddCard";
 import EditCard from "./pages/EditCard";
 import ConfirmDeleteCard from "./pages/ConfirmDeleteCard";
+import Assistant from "./pages/Assistant";
 import LoginPage from "./pages/LoginPage";
 import LogoutPage from "./pages/LogoutPage";
 import { getFlashcards } from "./api/flashcardApi";
@@ -70,6 +71,9 @@ function App() {
               <li className="nav-item">
                 <Link className="nav-link" href="/add">Add</Link>
               </li>
+              <li className="nav-item">
+                <Link className="nav-link" href="/assistant">Assistant</Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -82,6 +86,7 @@ function App() {
             <>
               <Route path="/" component={ListCards} />
               <Route path="/add" component={AddCard} />
+              <Route path="/assistant" component={Assistant} />
               <Route path="/edit/:id" component={EditCard} />
               <Route path="/confirm-delete/:id" component={ConfirmDeleteCard} />
             </>

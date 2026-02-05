@@ -20,6 +20,7 @@ export const addFlashcard = async (flashcard, jwt) => {
     return response.data;
 };
 
+
 export const updateFlashcard = async (id, flashcard, jwt) => {
     const response = await axios.put(`${API_BASE_URL}/flashcards/${id}`, flashcard, {
         headers: {
@@ -46,4 +47,17 @@ export const login = async (user) => {
 export const register = async (user) => {
     const response = await axios.post(`${API_BASE_URL}/register`, user);
     return response.data
+};
+
+export const sendAssistantMessage = async (message, jwt) => {
+    const response = await axios.post(
+        `${API_BASE_URL}/assistant`,
+        { message },
+        {
+            headers: {
+                Authorization: `Bearer ${jwt}`
+            }
+        }
+    );
+    return response.data;
 };
